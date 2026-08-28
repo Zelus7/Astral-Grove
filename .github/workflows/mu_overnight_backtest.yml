@@ -1,0 +1,47 @@
+name: MU Overnight Backtest
+
+on:
+  push:
+    branches:
+      - analysis/mu-overnight-backtest-20260828
+    paths:
+      - analysis/mu_overnight_backtest.py
+      - .github/workflows/mu_overnight_backtest.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out analysis branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install analysis dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pandas numpy scipy requests matplotlib
+
+      - name: Run backtest
+        run: |
+          python analysis/mu_overnight_backtest.py \
+            --output results/mu_overnight_backtest
+
+      - name: Upload complete result package
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mu-overnight-backtest-results
+          path: results/mu_overnight_backtest
+          if-no-files-found: error
+          retention-days: 30
