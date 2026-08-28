@@ -5,7 +5,7 @@ on:
     branches:
       - analysis/mu-overnight-backtest-20260828
     paths:
-      - analysis/mu_overnight_backtest.py
+      - analysis/mu_overnight_static.py
       - .github/workflows/mu_overnight_backtest.yml
   workflow_dispatch:
 
@@ -33,7 +33,7 @@ jobs:
 
       - name: Run backtest
         run: |
-          python analysis/mu_overnight_backtest.py \
+          python analysis/mu_overnight_static.py \
             --output results/mu_overnight_backtest
 
       - name: Upload complete result package
